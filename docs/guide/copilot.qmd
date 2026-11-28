@@ -1,0 +1,11 @@
+---
+title: "Copilot tools"
+---
+
+*This page is a stub. Each section will carry the click path, what the menu writes, what you should see, and the errors it can raise.*
+
+The Copilot tools are on for MC 451 and MC 501 and off for MC 427.
+
+## Add the course's Copilot instructions to this folder
+
+Command Palette: **AURA: Add the course's Copilot instructions to this folder**.

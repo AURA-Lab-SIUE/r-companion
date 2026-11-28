@@ -1,0 +1,33 @@
+---
+title: "Setup"
+---
+
+*This page is a stub. Each section will carry the click path, what the menu writes, what you should see, and the errors it can raise.*
+
+## Check my setup
+
+Command Palette: **AURA: Check my setup**.
+
+## Install what is missing
+
+Command Palette: **AURA: Install what is missing**.
+
+## Open my course workspace
+
+Command Palette: **AURA: Open my course workspace**.
+
+## Open an R terminal
+
+Command Palette: **AURA: Open an R terminal**.
+
+## Fix R (not attached)
+
+Command Palette: **AURA: Fix R (not attached)**.
+
+## Run the course setup check script
+
+Command Palette: **AURA: Run the course setup check script**.
+
+## Make a help report
+
+Command Palette: **AURA: Make a help report**.

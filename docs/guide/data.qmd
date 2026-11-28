@@ -1,0 +1,95 @@
+---
+title: "Data"
+---
+
+*This page is a stub. Each section will carry the click path, what the menu writes, what you should see, and the errors it can raise.*
+
+The first task, Import a data file, is also the command **AURA: Import a data file (CSV or Excel)**.
+
+## Import a data file (CSV or Excel)
+
+Panel group: Data. Task id: `import-csv`.
+
+## Load the course Twitch corpus
+
+Panel group: Data. Task id: `import-course-dataset`.
+
+## Load your saved analysis (RDS)
+
+Panel group: Data. Task id: `import-rds`.
+
+## List the files R can see
+
+Panel group: Data. Task id: `list-files`.
+
+## Keep some rows (filter)
+
+Panel group: Data. Task id: `filter`.
+
+## Keep some columns (select)
+
+Panel group: Data. Task id: `select`.
+
+## Add a column (mutate)
+
+Panel group: Data. Task id: `mutate`.
+
+## Count rows per group (count)
+
+Panel group: Data. Task id: `count`.
+
+## Turn the date column into a time (as_datetime)
+
+Panel group: Data. Task id: `clean-dates`.
+
+## Join two tables by a key and nearest earlier time (left_join)
+
+Panel group: Data. Task id: `join-chat-streams`.
+
+## Label each channel by its top category
+
+Panel group: Data. Task id: `channel-lookup`.
+
+## Join the channel labels onto the messages
+
+Panel group: Data. Task id: `join-lookup`.
+
+## Join two tables by a shared column
+
+Panel group: Data. Task id: `join-tables`.
+
+## Label each message per moment (alternative)
+
+Panel group: Data. Task id: `label-from-snapshot` (an alternative route).
+
+## Store one number from a table (pull)
+
+Panel group: Data. Task id: `pull-value`.
+
+## Give codes labels (a labeled factor)
+
+Panel group: Data. Task id: `label-codes`.
+
+## Save a table as a CSV file
+
+Panel group: Data. Task id: `export-csv`.
+
+## Save a table as an RDS file
+
+Panel group: Data. Task id: `export-rds`.
+
+## Draw a coding sample with a seed (slice_sample)
+
+Panel group: Data. Task id: `sample`.
+
+## Reliability: compare two coding passes
+
+Panel group: Data. Task id: `reliability`.
+
+## Save several tables (.RData)
+
+Panel group: Data. Task id: `save-rdata`.
+
+## Load saved tables (.RData)
+
+Panel group: Data. Task id: `load-rdata`.

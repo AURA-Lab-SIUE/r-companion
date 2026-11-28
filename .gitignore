@@ -9,3 +9,7 @@ dist/
 verify-run-*.json
 verify-apa-*.json
 verify-steps.json
+
+# The R Companion guide build output
+docs/guide/_site/
+docs/guide/.quarto/

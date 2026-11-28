@@ -1,0 +1,7 @@
+---
+title: "For instructors"
+---
+
+*This page is a stub. Each section will carry the click path, what the menu writes, what you should see, and the errors it can raise.*
+
+The source for this page is section "Adapting this for your course" in `docs/details.md`.

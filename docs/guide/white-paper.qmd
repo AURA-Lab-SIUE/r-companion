@@ -1,0 +1,33 @@
+---
+title: "White Paper project"
+---
+
+*This page is a stub. Each section will carry the click path, what the menu writes, what you should see, and the errors it can raise.*
+
+## Create my White Paper project
+
+Command Palette: **AURA: Create my White Paper project**.
+
+## Point R at my White Paper project
+
+Command Palette: **AURA: Point R at my White Paper project**.
+
+## Install the PDF tool (TinyTeX)
+
+Command Palette: **AURA: Install the PDF tool (TinyTeX)**.
+
+## Insert a number from R
+
+Command Palette: **AURA: Insert a number from R**.
+
+## Render this document
+
+Command Palette: **AURA: Render this document**.
+
+## Preview this document
+
+Command Palette: **AURA: Preview this document**.
+
+## Publish my White Paper site
+
+Command Palette: **AURA: Publish my White Paper site**.

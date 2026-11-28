@@ -1,0 +1,15 @@
+---
+title: "Settings"
+---
+
+*This page is a stub. Each section will carry the click path, what the menu writes, what you should see, and the errors it can raise.*
+
+| Setting | Default |
+|---|---|
+| `auraR.course` | `""` |
+| `auraR.rPath` | `""` |
+| `auraR.cranMirror` | `"https://cloud.r-project.org"` |
+| `auraR.runWith` | `"auto"` |
+| `auraR.startRForQuarto` | `true` |
+| `auraR.copilotTools` | `"auto"` |
+| `auraR.apaCheck` | `true` |

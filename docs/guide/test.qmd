@@ -1,0 +1,49 @@
+---
+title: "Test"
+---
+
+*This page is a stub. Each section will carry the click path, what the menu writes, what you should see, and the errors it can raise.*
+
+## Check my test choice
+
+Command Palette: **AURA: Check my test choice**.
+
+## Settings block (name the test variables)
+
+Panel group: Test. Task id: `settings-block`.
+
+## Welch t-test with Cohen's d
+
+Panel group: Test. Task id: `t-test`.
+
+## Welch t-test, dropping missing values
+
+Panel group: Test. Task id: `t-test-missing`.
+
+## Chi-square test with Cramer's V
+
+Panel group: Test. Task id: `chi-square`.
+
+## One-way ANOVA with eta squared
+
+Panel group: Test. Task id: `anova`.
+
+## Linear regression
+
+Panel group: Test. Task id: `regression`.
+
+## Correlation
+
+Panel group: Test. Task id: `correlation`.
+
+## Power analysis for your sample size
+
+Panel group: Test. Task id: `power`.
+
+## Check my test choice
+
+Panel group: Test. Task id: `check-test-choice`.
+
+## APA numbers to check your sentence
+
+Panel group: Test. Task id: `apa-check`.
