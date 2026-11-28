@@ -4,11 +4,9 @@ title: "Data"
 
 *This page is a stub. Each section will carry the click path, what the menu writes, what you should see, and the errors it can raise.*
 
-The first task, Import a data file, is also the command **AURA: Import a data file (CSV or Excel)**.
-
 ## Import a data file (CSV or Excel)
 
-Panel group: Data. Task id: `import-csv`.
+Command Palette: **AURA: Import a data file (CSV or Excel)**.
 
 ## Load the course Twitch corpus
 
@@ -60,7 +58,7 @@ Panel group: Data. Task id: `join-tables`.
 
 ## Label each message per moment (alternative)
 
-Panel group: Data. Task id: `label-from-snapshot` (an alternative route).
+Panel group: Data. Task id: `label-from-snapshot`.
 
 ## Store one number from a table (pull)
 

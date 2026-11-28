@@ -22,7 +22,7 @@ Command Palette: **AURA: Restart R and run my steps**.
 
 ## Run the selected lines in R
 
-Command Palette: **AURA: Run the selected lines in R**.
+Not in the Command Palette. Right-click in an R script and pick it, or press Ctrl+Enter (Cmd+Enter on a Mac).
 
 ## Run this script in R
 

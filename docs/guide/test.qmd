@@ -40,10 +40,6 @@ Panel group: Test. Task id: `correlation`.
 
 Panel group: Test. Task id: `power`.
 
-## Check my test choice
-
-Panel group: Test. Task id: `check-test-choice`.
-
 ## APA numbers to check your sentence
 
 Panel group: Test. Task id: `apa-check`.
