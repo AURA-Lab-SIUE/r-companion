@@ -1,0 +1,45 @@
+---
+title: "Your steps"
+---
+
+*This page is a stub. Each section will carry the click path, what the menu writes, what you should see, and the errors it can raise.*
+
+## Write R code
+
+Command Palette: **AURA: Write R code**.
+
+## Open my steps
+
+Command Palette: **AURA: Open my steps**.
+
+## Run my steps from the top
+
+Command Palette: **AURA: Run my steps from the top**.
+
+## Restart R and run my steps
+
+Command Palette: **AURA: Restart R and run my steps**.
+
+## Run the selected lines in R
+
+Not in the Command Palette. Right-click in an R script and pick it, or press Ctrl+Enter (Cmd+Enter on a Mac).
+
+## Run this script in R
+
+Command Palette: **AURA: Run this script in R**.
+
+## New R script in my course folder
+
+Command Palette: **AURA: New R script in my course folder**.
+
+## Open a starter
+
+Command Palette: **AURA: Open a starter**.
+
+## Show what is loaded in R (Workspace panel)
+
+Command Palette: **AURA: Show what is loaded in R (Workspace panel)**.
+
+## Help for an R function
+
+Command Palette: **AURA: Help for an R function**.

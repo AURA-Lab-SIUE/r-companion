@@ -1,0 +1,7 @@
+---
+title: "For instructors"
+---
+
+*This page is a stub. Each section will carry the click path, what the menu writes, what you should see, and the errors it can raise.*
+
+The source for this page is [Adapting this for your course](https://github.com/AURA-Lab-SIUE/r-companion/blob/main/docs/details.md#adapting-this-for-your-course) in the extension's full guide.

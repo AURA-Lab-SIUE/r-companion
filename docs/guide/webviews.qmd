@@ -1,0 +1,13 @@
+---
+title: "Data viewer and reliability grid"
+---
+
+*This page is a stub. Each section will carry the click path, what the menu writes, what you should see, and the errors it can raise.*
+
+## Open the data viewer
+
+Command Palette: **AURA: Open the data viewer**.
+
+## Reliability grid
+
+Command Palette: **AURA: Reliability grid**.

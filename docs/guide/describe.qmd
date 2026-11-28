@@ -1,0 +1,53 @@
+---
+title: "Describe"
+---
+
+*This page is a stub. Each section will carry the click path, what the menu writes, what you should see, and the errors it can raise.*
+
+## Count missing values in each column
+
+Panel group: Describe. Task id: `count-missing`.
+
+## Count distinct values in each column
+
+Panel group: Describe. Task id: `count-distinct`.
+
+## Total, smallest, middle, average, and biggest
+
+Panel group: Describe. Task id: `five-numbers`.
+
+## Frequency table
+
+Panel group: Describe. Task id: `frequency`.
+
+## Crosstab with proportions
+
+Panel group: Describe. Task id: `crosstab`.
+
+## Agreement between two code columns
+
+Panel group: Describe. Task id: `agreement`.
+
+## Summary by group
+
+Panel group: Describe. Task id: `grouped-summary`.
+
+## Bar chart
+
+Panel group: Describe. Task id: `bar`.
+
+## Histogram
+
+Panel group: Describe. Task id: `histogram`.
+
+## Histogram comparing two groups
+
+Panel group: Describe. Task id: `histogram-grouped` (an alternative route).
+
+## Line chart over time
+
+Panel group: Describe. Task id: `line`.
+
+## Boxplot
+
+Panel group: Describe. Task id: `boxplot`.

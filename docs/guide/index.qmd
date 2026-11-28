@@ -1,0 +1,21 @@
+---
+title: "Start here"
+---
+
+*This page is a stub. Each section will carry the click path, what the menu writes, what you should see, and the errors it can raise.*
+
+Install the AURA Lab R Companion from the Visual Studio Marketplace or Open VSX, pick your course, and open the AURA panel from its icon on VS Code's left edge. Most commands also appear in the Command Palette as **AURA: ...**; each section below says where to find its command.
+
+This guide covers release 0.7.5.
+
+## Pick my course
+
+Command Palette: **AURA: Pick my course**.
+
+## Open the Get Started walkthrough
+
+Command Palette: **AURA: Open the Get Started walkthrough**.
+
+## Where to get help
+
+Command Palette: **AURA: Where to get help**.

@@ -1,0 +1,38 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "AURA Lab R Companion guide"
+  navbar:
+    left:
+      - href: index.qmd
+        text: "Start here"
+      - href: setup.qmd
+        text: "Setup"
+      - href: data.qmd
+        text: "Data"
+      - href: describe.qmd
+        text: "Describe"
+      - href: test.qmd
+        text: "Test"
+      - href: your-steps.qmd
+        text: "Your steps"
+      - href: white-paper.qmd
+        text: "White Paper project"
+      - href: webviews.qmd
+        text: "Data viewer and reliability grid"
+      - href: errors.qmd
+        text: "Explain an R error"
+      - href: copilot.qmd
+        text: "Copilot tools"
+      - href: settings.qmd
+        text: "Settings"
+      - href: instructors.qmd
+        text: "For instructors"
+
+format:
+  html:
+    theme: [cosmo, guide.scss]
+    toc: true
+    lang: en

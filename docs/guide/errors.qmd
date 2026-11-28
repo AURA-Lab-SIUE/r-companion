@@ -1,0 +1,119 @@
+---
+title: "Explain an R error"
+---
+
+*This page is a stub. Each section will carry the click path, what the menu writes, what you should see, and the errors it can raise.*
+
+## Explain an R error
+
+Command Palette: **AURA: Explain an R error**.
+
+The error catalog has 54 entries.
+
+## Stray characters around your code ([200~ and [201~, or 00~ and 01~ on a Mac) {#bracketed-paste}
+
+## 'R: (not attached)' or 'Connection to server got closed' in VS Code {#r-not-attached}
+
+## package 'v2v' is not available {#v2v-not-available}
+
+## cannot remove prior installation of package {#v2v-restored}
+
+## there is no package called 'v2v' {#no-package-v2v}
+
+## there is no package called ... {#no-package}
+
+## package ... is not available (for R version ...) {#not-available-version}
+
+## HTTP error 403 or API rate limit exceeded {#rate-limit}
+
+## The install needs to compile something {#needs-compilation}
+
+## file is in use (Windows) {#file-in-use}
+
+## installed help of package 'v2v' is corrupt {#help-corrupt}
+
+## could not find function ... {#could-not-find-function}
+
+## Command not found: R {#r-not-recognized}
+
+## cannot open file: No such file or directory {#cannot-open-file}
+
+## R shows a long list of countries and cities {#cran-mirror}
+
+## Would you like to use a personal library instead? {#personal-library}
+
+## R cannot save packages in that folder {#lib-not-writable}
+
+## These packages have more recent versions available {#update-prompt}
+
+## object 'r' not found after library(v2v-r) {#object-r-not-found}
+
+## Git: Clone is missing, or git is not recognized {#git-clone-missing}
+
+## A + instead of > {#plus-prompt}
+
+## object '...' not found {#object-not-found}
+
+## Column '...' doesn't exist {#column-not-found}
+
+## '\\U' used without hex digits {#backslash-U}
+
+## We detected a named input (= where == belongs) {#named-input-equals}
+
+## NaN, -Inf, or NA/NaN/Inf from the log of zero {#log-of-zero}
+
+## t-test prints t = NaN and group means of -Inf {#t-test-nan-inf}
+
+## argument is not numeric or logical: returning NA {#mean-not-numeric}
+
+## Chi-squared approximation may be incorrect {#chisq-approximation}
+
+## unexpected '=' {#unexpected-equals}
+
+## slice_max(): order_by is absent but must be supplied {#slice-max-order-by}
+
+## grouping factor must have exactly 2 levels {#t-test-two-levels}
+
+## not enough 'x' observations {#not-enough-observations}
+
+## mean() or sd() prints NA {#na-mean}
+
+## A ggplot layer with a missing + {#ggplot-missing-plus}
+
+## Timestamps land in the year 50,888 {#epoch-ms-year-50888}
+
+## A join returns zero rows, or every joined column is NA {#join-all-na}
+
+## The row count grew after a join {#row-count-grew-after-join}
+
+## setup() says Quarto is missing, but you have it installed {#setup-quarto-false-alarm}
+
+## Cohen's kappa is much lower than you expected {#kappa-lower-than-expected}
+
+## data set 'twitch_chat_sample' not found {#twitch-sample-not-found}
+
+## clean_dates() needs the number column {#v2v-clean-dates-not-numeric}
+
+## A v2v helper cannot find the columns it needs {#v2v-missing-columns}
+
+## new_portfolio(): the folder already has files {#v2v-portfolio-exists}
+
+## quarto: command not found {#quarto-command-not-found}
+
+## quarto check says R was not found {#quarto-check-no-r}
+
+## Failed to spawn 'Rscript' {#failed-to-spawn-rscript}
+
+## Render fails with a YAML error {#yaml-render-error}
+
+## The installer says the drive or UNC share does not exist {#unc-share}
+
+## Permission denied (publickey) {#permission-denied-publickey}
+
+## Author identity unknown {#author-identity-unknown}
+
+## Repository not found {#repository-not-found}
+
+## Merge conflict {#merge-conflict}
+
+## GitHub rejects or warns about large files {#large-files}
