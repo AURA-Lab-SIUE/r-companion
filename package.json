@@ -2,7 +2,7 @@
   "name": "r-companion",
   "displayName": "AURA Lab R Companion",
   "description": "Gets students to a working R setup in VS Code, then writes commented tidyverse code from menus: data and wrangling, a data viewer and coding sheet, reliability, descriptive statistics and charts, and the course's statistical tests.",
-  "version": "0.7.5",
+  "version": "0.7.6",
   "icon": "media/icon.png",
   "publisher": "aura-lab-siue",
   "license": "MIT",
@@ -274,7 +274,7 @@
         "toolReferenceName": "auraCheckTestChoice",
         "canBeReferencedInPrompt": true,
         "userDescription": "Checks whether the statistical test a student chose fits their variables. It checks a choice; it does not choose.",
-        "modelDescription": "Checks a statistical test the STUDENT has already chosen against the kind of variables they described, using the course's rules (chi-square for two categorical variables, Welch t-test for a numeric outcome across two groups, one-way ANOVA for three or more groups, linear regression or correlation for two numeric variables). Returns whether the choice fits and why. Choosing the test is graded work: never call this without the student's own choice, and never tell the student which test to use beyond what this tool returns.",
+        "modelDescription": "Checks a statistical test the STUDENT has already chosen against the kind of variables they described, using the course's rules (chi-square for two categorical variables, Welch t-test for a numeric outcome across two groups, one-way ANOVA for three or more groups, correlation for two numeric variables, linear regression for a numeric outcome predicted from a number or a two-group category as a dummy variable). Returns whether the choice fits and why. Choosing the test is graded work: never call this without the student's own choice, and never tell the student which test to use beyond what this tool returns.",
         "tags": [
           "r",
           "aura-lab"

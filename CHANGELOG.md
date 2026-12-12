@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.6 (Check my test choice: dummy variables, and the course rule beside the method)
+
+- **Check my test choice accepts a regression on a two-group category.** A number for the outcome predicted from a category with two groups now fits a linear regression, as a dummy variable coded 0 and 1, the case MC 451 S26 and MC 501 W13 teach. The note says the slope is the gap between the two group means. The t-test still fits the same variables. In MC 427, whose regression takes two numbers, the choice still does not fit, and the note says a dummy variable works in general.
+- **Every "does not fit" note gives the course's rule, then what the method allows**, in the form "In this course: ... In general: ...". For example, the regression note now says a category with three or more groups also works as several dummy variables, and the note for a category predicted from a number names logistic regression as outside the course. When the method would work for the student's exact variables (such as ANOVA with two groups), the note adds that the choice would work in general and does not fit only because the course uses a different test. A note still never names the test that fits.
+- No menu item, panel row, or command is renamed, moved, or removed.
+
 ## 0.7.5 (saving more than one table, a fresh R, and long ids)
 
 - **Save a table as an RDS file asks which table** (MC 451 and MC 501). When the script makes more than the course table, a list of its tables comes first, with `analysis` at the top, so pressing Enter writes the same block as before. Another table is saved to `data/<its name>.RDS` unless you type a different name.
