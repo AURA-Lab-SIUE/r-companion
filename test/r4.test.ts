@@ -41,7 +41,8 @@ test('effectsize is required in all three courses', () => {
 test('the fitting tests follow the course rules', () => {
   assert.deepEqual(fittingTests('categorical', 'categorical-two-groups'), ['chi-square']);
   assert.deepEqual(fittingTests('categorical', 'categorical-three-plus-groups'), ['chi-square']);
-  assert.deepEqual(fittingTests('numeric', 'categorical-two-groups'), ['t-test']);
+  // MC 451 S26 and MC 501 W13 teach a regression on a two-group dummy (owner q-20261118-0009 = b)
+  assert.deepEqual(fittingTests('numeric', 'categorical-two-groups'), ['t-test', 'regression']);
   assert.deepEqual(fittingTests('numeric', 'categorical-three-plus-groups'), ['anova']);
   assert.deepEqual(fittingTests('numeric', 'numeric'), ['regression', 'correlation']);
   assert.deepEqual(fittingTests('categorical', 'numeric'), []);
@@ -53,10 +54,70 @@ test('a fitting choice is confirmed; a wrong one is flagged without naming the r
   assert.match(ok.reason, /^A Welch t-test compares the mean/);
   const wrong = checkTestChoice('numeric', 'categorical-three-plus-groups', 't-test');
   assert.equal(wrong.fits, false);
-  assert.match(wrong.reason, /^A t-test needs a number for the outcome and a category with exactly two groups./);
+  assert.match(wrong.reason, /^In this course: a t-test needs a number for the outcome and a category with exactly two groups\./);
   // U4: the verdict on a wrong choice says what the chosen test needs, never which test to use
   for (const other of ['ANOVA', 'chi-square', 'regression', 'correlation']) assert.ok(!wrong.reason.includes(other), other);
 });
+
+test('a regression on a two-group category (a dummy variable) fits and says what the slope means', () => {
+  const v = checkTestChoice('numeric', 'categorical-two-groups', 'regression');
+  assert.equal(v.fits, true);
+  assert.match(v.reason, /^A linear regression asks/);
+  assert.match(v.reason, /dummy variable\), and the slope is the gap between the two group means/);
+  // A regression on two numbers keeps its plain reason
+  assert.ok(!checkTestChoice('numeric', 'numeric', 'regression').reason.includes('dummy'));
+});
+
+test('every restriction note gives the course rule, then what the method allows (owner 2026-11-17)', () => {
+  const tests: TestId[] = ['chi-square', 't-test', 'anova', 'regression', 'correlation'];
+  for (const o of ['categorical', 'numeric'] as const) {
+    for (const c of ['categorical-two-groups', 'categorical-three-plus-groups', 'numeric'] as const) {
+      for (const t of tests) {
+        const v = checkTestChoice(o, c, t);
+        if (v.fits) continue;
+        assert.match(v.reason, /In this course: [^.]+\..*In general: /, `${o} ${c} ${t}`);
+        // U4: a mismatch never names a test that does fit
+        for (const f of v.fitting) assert.ok(!v.reason.includes(TEST_LABEL_SHORT[f]), `${o} ${c} ${t} names ${f}`);
+      }
+    }
+  }
+  // The regression note no longer says a category cannot be a predictor
+  const reg = checkTestChoice('numeric', 'categorical-three-plus-groups', 'regression');
+  assert.match(reg.reason, /^In this course: a linear regression needs a number for the outcome and, as the predictor, a number or a category with two groups/);
+  assert.match(reg.reason, /In general: a category with three or more groups also works, as several dummy variables/);
+});
+
+test('MC 427 keeps regression on two numbers, and its note says a dummy works in general', () => {
+  const mc427 = { dummyRegression: false };
+  assert.deepEqual(fittingTests('numeric', 'categorical-two-groups', mc427), ['t-test']);
+  const v = checkTestChoice('numeric', 'categorical-two-groups', 'regression', mc427);
+  assert.equal(v.fits, false);
+  assert.match(v.reason, /^In this course: a linear regression needs a number for the outcome and a number as the predictor\. In general: a category also works/);
+  assert.match(v.reason, /Your choice would work in general/);
+  assert.ok(!v.reason.includes('t-test'));
+  // Two numbers still fit in MC 427
+  assert.equal(checkTestChoice('numeric', 'numeric', 'regression', mc427).fits, true);
+});
+
+test('a choice the course rules out but the method allows says so, so the verdict does not contradict itself', () => {
+  for (const [c, t] of [['categorical-two-groups', 'anova'], ['categorical-two-groups', 'correlation'], ['categorical-three-plus-groups', 'regression']] as const) {
+    const v = checkTestChoice('numeric', c, t);
+    assert.equal(v.fits, false);
+    assert.match(v.reason, /Your choice would work in general; it does not fit because this course uses a different test/, `${c} ${t}`);
+  }
+  // A choice the method does not allow gets no such line
+  for (const [c, t] of [['categorical-three-plus-groups', 't-test'], ['numeric', 'anova'], ['numeric', 'chi-square']] as const) {
+    assert.ok(!checkTestChoice('numeric', c, t).reason.includes('would work in general'), `${c} ${t}`);
+  }
+});
+
+const TEST_LABEL_SHORT: Record<TestId, string> = {
+  'chi-square': 'chi-square',
+  't-test': 't-test',
+  anova: 'ANOVA',
+  regression: 'regression',
+  correlation: 'correlation',
+};
 
 test('every (outcome, comparison, test) gives a verdict', () => {
   const tests: TestId[] = ['chi-square', 't-test', 'anova', 'regression', 'correlation'];

@@ -1105,7 +1105,8 @@ async function checkTestChoiceCommand(input?: TestChoiceInput): Promise<{ fits?:
       )
     )?.t;
   if (!chosenTest) return undefined;
-  const verdict = checkTestChoice(outcome, comparison, chosenTest);
+  // MC 427 teaches regression on two numbers only; MC 451 and MC 501 also on a two-group dummy
+  const verdict = checkTestChoice(outcome, comparison, chosenTest, { dummyRegression: currentCourse() !== 'mc427' });
   output.appendLine(`Check my test choice: ${TEST_LABEL[chosenTest]}: ${verdict.fits ? 'fits' : 'does not fit'}. ${verdict.reason}`);
   if (!input) {
     const show = verdict.fits ? vscode.window.showInformationMessage : vscode.window.showWarningMessage;
