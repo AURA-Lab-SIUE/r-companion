@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Listing image.** The SIUE AURA LAB wordmark from SIUE University Marketing and Communications, white on SIUE Red, replaces the plain gold tile.
+
 ## 0.7.6 (Check my test choice: dummy variables, and the course rule beside the method)
 
 - **Check my test choice accepts a regression on a two-group category.** A number for the outcome predicted from a category with two groups now fits a linear regression, as a dummy variable coded 0 and 1, the case MC 451 S26 and MC 501 W13 teach. The note says the slope is the gap between the two group means. The t-test still fits the same variables. In MC 427, whose regression takes two numbers, the choice still does not fit, and the note says a dummy variable works in general.
