@@ -1,6 +1,6 @@
 {
   "note": "Companion labels the course documents name. Built by scripts/doc-labels.mjs; checked by test/labels.test.ts.",
-  "hub": "AURA-Lab-SIUE/v2v-hub origin/main d9f25ab 2026-11-14",
+  "hub": "AURA-Lab-SIUE/v2v-hub companion-077-guides ceceacd 2026-12-23",
   "videos": [
     "guide-11-video",
     "guide-12-video",
@@ -42,6 +42,7 @@
       "guides/mc451/08-wrangling.md",
       "guides/mc451/09-describing-tables-and-charts.md",
       "guides/mc451/10-tests-and-check-my-test-choice.md",
+      "guides/mc451/11-render-a-quarto-document.md",
       "guides/mc451/15-draw-a-pilot-and-make-a-blind-recode-sheet.md",
       "guides/mc451/16-describe-counts-and-source-measures.md",
       "guides/mc451/17-choose-your-test-and-write-it-in-apa.md",
@@ -51,6 +52,7 @@
       "guides/mc501/08-wrangling.md",
       "guides/mc501/09-describing-tables-and-charts.md",
       "guides/mc501/10-tests-and-check-my-test-choice.md",
+      "guides/mc501/11-render-a-quarto-document.md",
       "guides/mc501/15-draw-a-pilot-and-make-a-blind-recode-sheet.md",
       "guides/mc501/16-describe-counts-and-source-measures.md",
       "guides/mc501/17-choose-your-test-and-write-it-in-apa.md"
@@ -404,17 +406,6 @@
       "guides/mc501/10-tests-and-check-my-test-choice.md",
       "videos/r4-test"
     ],
-    "R (AURA)": [
-      "guides/mc427/r-field-guide.md",
-      "guides/mc451/04-load-the-course-data.md",
-      "guides/mc451/08-wrangling.md",
-      "guides/mc451/09-describing-tables-and-charts.md",
-      "guides/mc451/11-render-a-quarto-document.md",
-      "guides/mc501/04-load-the-course-data.md",
-      "guides/mc501/08-wrangling.md",
-      "guides/mc501/09-describing-tables-and-charts.md",
-      "guides/mc501/11-render-a-quarto-document.md"
-    ],
     "R: (not attached)": [
       "guides/mc451/01-check-your-setup.md",
       "guides/mc501/01-check-your-setup.md"
@@ -449,12 +440,14 @@
       "guides/mc451/08-wrangling.md",
       "guides/mc451/09-describing-tables-and-charts.md",
       "guides/mc451/10-tests-and-check-my-test-choice.md",
+      "guides/mc451/11-render-a-quarto-document.md",
       "guides/mc501/04-load-the-course-data.md",
       "guides/mc501/06-draw-your-coding-sample.md",
       "guides/mc501/07-reliability-grid.md",
       "guides/mc501/08-wrangling.md",
       "guides/mc501/09-describing-tables-and-charts.md",
-      "guides/mc501/10-tests-and-check-my-test-choice.md"
+      "guides/mc501/10-tests-and-check-my-test-choice.md",
+      "guides/mc501/11-render-a-quarto-document.md"
     ],
     "Run my steps from the top": [
       "guides/mc427/r-field-guide.md",
@@ -464,6 +457,7 @@
       "guides/mc451/08-wrangling.md",
       "guides/mc451/09-describing-tables-and-charts.md",
       "guides/mc451/10-tests-and-check-my-test-choice.md",
+      "guides/mc451/11-render-a-quarto-document.md",
       "guides/mc451/15-draw-a-pilot-and-make-a-blind-recode-sheet.md",
       "guides/mc451/16-describe-counts-and-source-measures.md",
       "guides/mc451/17-choose-your-test-and-write-it-in-apa.md",
@@ -473,6 +467,7 @@
       "guides/mc501/08-wrangling.md",
       "guides/mc501/09-describing-tables-and-charts.md",
       "guides/mc501/10-tests-and-check-my-test-choice.md",
+      "guides/mc501/11-render-a-quarto-document.md",
       "guides/mc501/15-draw-a-pilot-and-make-a-blind-recode-sheet.md",
       "guides/mc501/16-describe-counts-and-source-measures.md",
       "guides/mc501/17-choose-your-test-and-write-it-in-apa.md"
@@ -543,17 +538,23 @@
     "Where to get help": [
       "videos/r1-setup"
     ],
+    "Which table do you save?": [
+      "guides/mc451/08-wrangling.md",
+      "guides/mc501/08-wrangling.md"
+    ],
     "White Paper": [
       "guides/mc451/07-reliability-grid.md",
       "guides/mc451/08-wrangling.md",
       "guides/mc451/09-describing-tables-and-charts.md",
       "guides/mc451/10-tests-and-check-my-test-choice.md",
       "guides/mc451/15-draw-a-pilot-and-make-a-blind-recode-sheet.md",
+      "guides/mc451/17-choose-your-test-and-write-it-in-apa.md",
       "guides/mc501/07-reliability-grid.md",
       "guides/mc501/08-wrangling.md",
       "guides/mc501/09-describing-tables-and-charts.md",
       "guides/mc501/10-tests-and-check-my-test-choice.md",
       "guides/mc501/15-draw-a-pilot-and-make-a-blind-recode-sheet.md",
+      "guides/mc501/17-choose-your-test-and-write-it-in-apa.md",
       "guides/mc501/18-build-your-conference-poster.md"
     ],
     "Will you code this variable twice to check your reliability?": [

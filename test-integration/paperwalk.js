@@ -51,7 +51,7 @@ const typeInPicker = (text) =>
   cdp(`(function(){var i=document.querySelector('.quick-input-widget input');if(!i)return 'no input';i.focus();i.value=${JSON.stringify(text)};i.dispatchEvent(new Event('input',{bubbles:true}));return 'typed';})()`);
 const toasts = () =>
   cdp("[...document.querySelectorAll('.notification-toast .notification-list-item-message')].map(function(e){return e.innerText.replace(/\\s+/g,' ');}).join(' || ')");
-const rTerms = () => vscode.window.terminals.filter((t) => (t.name === 'R (AURA)' || /^R( Interactive)?$/.test(t.name)) && t.exitStatus === undefined);
+const rTerms = () => vscode.window.terminals.filter((t) => /^R( Interactive)?$/.test(t.name) && t.exitStatus === undefined);
 
 async function choose(down) {
   await sleep(1500);

@@ -69,7 +69,7 @@ test('A4: Restart R and run my steps sits after the fixed Your steps nodes and b
 test('A4: the restart closes every R terminal and clears what the menus think R has, before the steps run', () => {
   const ext = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'extension.ts'), 'utf8');
   const fn = ext.slice(ext.indexOf('async function restartR('), ext.indexOf('async function runInSession('));
-  assert.match(fn, /isRTerminalName\(t\.name\)/);
+  assert.match(fn, /closesOnRestart\(t\.name\)/);
   assert.match(fn, /t\.dispose\(\)/);
   assert.match(fn, /onDidCloseTerminal/);
   const menus = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'menus.ts'), 'utf8');

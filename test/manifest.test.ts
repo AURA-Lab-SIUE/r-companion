@@ -4,13 +4,17 @@ import { test } from 'node:test';
 import * as assert from 'node:assert/strict';
 import * as fs from 'fs';
 import * as path from 'path';
+import { R_TERMINAL_NAME, VSCODE_R_NAMES } from '../src/rTarget';
 
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'package.json'), 'utf8'));
 
-test('Ctrl+Enter runs in the R terminal the Companion opened (q-20261031-0016)', () => {
-  // Without it, the first Ctrl+Enter after Run it opened vscode-R's "Choose where to run" picker,
-  // whose default started a new, empty R session (testbench, 2026-10-31, toggled)
-  assert.equal(manifest.contributes.configurationDefaults?.['r.alwaysUseActiveTerminal'], true);
+test("the Companion leaves vscode-R's Always Use Active Terminal at its default, so Run Cell never types R into a shell (0.7.7)", () => {
+  // With the setting on, vscode-R sends to the active terminal of any kind. Off, it looks for a
+  // terminal named "R" or "R Interactive", which is what the Companion's terminal is named. Ctrl+Enter
+  // still lands in that terminal (q-20261031-0016), through auraR.runInR.
+  assert.equal(manifest.contributes.configurationDefaults?.['r.alwaysUseActiveTerminal'], undefined);
+  assert.ok(VSCODE_R_NAMES.includes(R_TERMINAL_NAME));
+  assert.equal(R_TERMINAL_NAME, 'R');
 });
 
 test("vscode-R's own languageserver prompt is off; Install what is missing is the one path (q-20261031-0017)", () => {
@@ -29,7 +33,7 @@ test('one product name on the Activity Bar icon and the panel (q-20261031-0019)'
 // 3.2.2): with r.alwaysUseActiveTerminal on, vscode-R sends to the active terminal of ANY kind (a
 // PowerShell one included), and with no terminal it says "There are no open terminals." and runs
 // nothing. So the Companion owns vscode-R's run keys in R files: it makes an R terminal active
-// (opening R (AURA) if none) and then runs vscode-R's own command.
+// (opening one if none) and then runs vscode-R's own command.
 const VSCODE_R_RUN_KEYS: Array<[string, string, string]> = [
   ['ctrl+enter', 'r.runSelection', "editorTextFocus && editorLangId == 'r'"],
   ['ctrl+enter', 'r.runSelection', "editorTextFocus && editorLangId == 'rmd'"],
@@ -146,7 +150,7 @@ test("every Quarto run key, in the source and the visual editor, goes through th
   assert.equal(ours.length, QUARTO_RUN_KEYS.length * 2, 'no Quarto key beyond these');
 });
 
-test('R (AURA) starts when a Quarto document opens, and the setting can turn it off', () => {
+test('R starts when a Quarto document opens, and the setting can turn it off', () => {
   const props = manifest.contributes.configuration.properties;
   assert.equal(props['auraR.startRForQuarto']?.type, 'boolean');
   assert.equal(props['auraR.startRForQuarto']?.default, true);

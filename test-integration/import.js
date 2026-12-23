@@ -175,7 +175,7 @@ async function run() {
     });
 
     // The table inside the R session the block ran in
-    const term = await waitFor(() => vscode.window.terminals.find((t) => t.name === 'R (AURA)' || t.name === 'R Interactive' || t.name === 'R'), 30000);
+    const term = await waitFor(() => vscode.window.terminals.find((t) => t.name === 'R Interactive' || t.name === 'R'), 30000);
     log('1 terminal', term ? term.name : null);
     const answer = path.join(ws, 'session-check.txt').replace(/\\/g, '/');
     await sleep(15000); // the tidyverse loads

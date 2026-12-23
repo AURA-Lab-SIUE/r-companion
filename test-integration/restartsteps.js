@@ -5,7 +5,7 @@
 // The student case: analysis.R uses y, which the student typed only at the R prompt.
 //   1 Run my steps from the top, with y typed at the prompt: the script runs (the hidden step hides)
 //   2 Restart R and run my steps, Cancel: nothing closes, nothing runs
-//   3 Restart R and run my steps, confirm: a new R (AURA), y is gone, the script stops before its last line
+//   3 Restart R and run my steps, confirm: a new R, y is gone, the script stops before its last line
 //   4 the script fixed to make y itself, Restart R and run my steps: it runs to the end
 const vscode = require('vscode');
 const fs = require('fs');
@@ -43,9 +43,9 @@ async function cdp(expression) {
 const dialogText = () => cdp("(function(){var d=document.querySelector('.monaco-dialog-box');return d?d.innerText.replace(/\\s+/g,' '):'';})()");
 const pressDialog = (label) =>
   cdp(`(function(){var d=document.querySelector('.monaco-dialog-box');if(!d)return 'no dialog';var b=[...d.querySelectorAll('.monaco-button')].find(function(x){return x.innerText.trim()===${JSON.stringify(label)};});if(!b)return 'no button: '+[...d.querySelectorAll('.monaco-button')].map(function(x){return x.innerText.trim();}).join('|');b.click();return 'pressed';})()`);
-const auraTerms = () => vscode.window.terminals.filter((t) => t.name === 'R (AURA)' && t.exitStatus === undefined);
-// With vscode-R installed, Open an R terminal opens vscode-R's own R terminal, not R (AURA)
-const rTerms = () => vscode.window.terminals.filter((t) => (t.name === 'R (AURA)' || /^R( Interactive)?$/.test(t.name)) && t.exitStatus === undefined);
+const auraTerms = () => vscode.window.terminals.filter((t) => t.name === 'R' && t.exitStatus === undefined);
+// With vscode-R installed, Open an R terminal opens vscode-R's own R terminal, not the Companion's
+const rTerms = () => vscode.window.terminals.filter((t) => /^R( Interactive)?$/.test(t.name) && t.exitStatus === undefined);
 const pickerTitle = () =>
   cdp("(function(){var w=document.querySelector('.quick-input-widget');if(!w||w.style.display==='none'||w.offsetParent===null)return '';return (w.querySelector('.quick-input-title')||{}).innerText||'shown';})()");
 
@@ -130,7 +130,7 @@ async function run() {
       const t = auraTerms()[0];
       return t && (await t.processId) !== firstPid ? t : undefined;
     }, 60000);
-    log('3 a new R (AURA)', !!fresh);
+    log('3 a new R', !!fresh);
     log('3 R terminals open', rTerms().map((t) => t.name));
     log('3 the old R terminal closed', first.exitStatus !== undefined);
     await sleep(8000);

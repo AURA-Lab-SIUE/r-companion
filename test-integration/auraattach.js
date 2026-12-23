@@ -3,9 +3,9 @@
 // and AURA_IT_CDP_PORT set so the screen can be read.
 //
 // One switch, AURA_IT_ATTACH:
-//   0 = as shipped: a run key opens R (AURA), and nothing attaches it to vscode-R
-//   1 = the candidate fix: once R (AURA) is up, ask vscode-R's public API for an attach command
-//       (api.session.prepareAttachment(), vscode-R 3.4.0) and send it to R (AURA)
+//   0 = as shipped: a run key opens R, and nothing attaches it to vscode-R
+//   1 = the candidate fix: once R is up, ask vscode-R's public API for an attach command
+//       (api.session.prepareAttachment(), vscode-R 3.4.0) and send it to R
 // Then the same student steps in both runs, and what each one shows is recorded:
 //   - whether vscode-R reports a connected session, and the status bar text
 //   - whether the Workspace view lists the table the student made
@@ -125,8 +125,8 @@ async function run() {
     await Promise.race([p, sleep(60000)]);
     log('terminals after the run key', terms());
     const probe = fwd('probe.txt');
-    const aura = vscode.window.terminals.find((t) => t.name === 'R (AURA)' && t.exitStatus === undefined);
-    log('R (AURA) open', !!aura);
+    const aura = vscode.window.terminals.find((t) => t.name === 'R' && t.exitStatus === undefined);
+    log('R open', !!aura);
     // R answers once its prompt is back; the line is re-sent every 10 s until it does
     let answered = false;
     for (let i = 0, last = 0; i < 60 && !answered; i++) {
@@ -134,10 +134,10 @@ async function run() {
       await sleep(1000);
       answered = fs.existsSync(path.join(ws, 'probe.txt'));
     }
-    log('scores exists in R (AURA)', answered ? fs.readFileSync(path.join(ws, 'probe.txt'), 'utf8').trim() : 'no answer');
+    log('scores exists in R', answered ? fs.readFileSync(path.join(ws, 'probe.txt'), 'utf8').trim() : 'no answer');
     await shot(`a1-${attach ? 'attach' : 'shipped'}-1-ran.png`);
 
-    // The switch: send vscode-R's attach command to R (AURA)
+    // The switch: send vscode-R's attach command to R
     if (attach && aura) {
       if (!api || !api.session || typeof api.session.prepareAttachment !== 'function') {
         log('prepareAttachment', 'not in this vscode-R');

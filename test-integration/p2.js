@@ -250,7 +250,7 @@ async function run() {
     // about 30 s after Run it. 0.5.0 gave up 12 s after sending and never opened the tab; the
     // watch waits for the file itself.
     await vscode.commands.executeCommand('workbench.action.closeAllEditors');
-    const rTerm = vscode.window.terminals.find((t) => t.name === 'R (AURA)');
+    const rTerm = vscode.window.terminals.find((t) => t.name === 'R');
     log('1 busy: R terminal found', !!rTerm);
     editor = await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(analysisR), vscode.ViewColumn.One);
     if (rTerm) {
