@@ -2,28 +2,36 @@
 
 import { test } from 'node:test';
 import * as assert from 'node:assert/strict';
-import { activateR, ActivateDeps, alreadyShown, EditorSnapshot, InFlight, isQuartoPath, pickRTarget, QUARTO_RUN_COMMANDS, RClosedError, RNotActiveError, RNotFoundError, runCommandOf, runKey, RunKeyDeps, sameEditor, shouldStartRForQuarto, waitForR } from '../src/rTarget';
+import { activateR, ActivateDeps, alreadyShown, closesOnRestart, EditorSnapshot, InFlight, isQuartoPath, isRTerminalName, pickRTarget, QUARTO_RUN_COMMANDS, RClosedError, RNotActiveError, RNotFoundError, runCommandOf, runKey, RunKeyDeps, sameEditor, shouldStartRForQuarto, waitForR } from '../src/rTarget';
 
-test('no terminal at all: open R (AURA)', () => {
+test('no terminal at all: open R', () => {
   assert.deepEqual(pickRTarget([], -1), { kind: 'open' });
 });
 
-test('only a PowerShell terminal, and it is active: open R (AURA), never the shell', () => {
+test('only a PowerShell terminal, and it is active: open R, never the shell', () => {
   assert.deepEqual(pickRTarget(['powershell'], 0), { kind: 'open' });
 });
 
-test('R (AURA) open but a shell is active: switch to R (AURA)', () => {
-  assert.deepEqual(pickRTarget(['R (AURA)', 'pwsh', 'bash'], 2), { kind: 'existing', index: 0 });
+test('R open but a shell is active: switch to R', () => {
+  assert.deepEqual(pickRTarget(['R', 'pwsh', 'bash'], 2), { kind: 'existing', index: 0 });
 });
 
 test('the active terminal is already an R terminal: keep it', () => {
-  assert.deepEqual(pickRTarget(['R (AURA)', 'R Interactive'], 0), { kind: 'existing', index: 0 });
-  assert.deepEqual(pickRTarget(['R (AURA)', 'R Interactive'], 1), { kind: 'existing', index: 1 });
+  assert.deepEqual(pickRTarget(['R', 'R Interactive'], 0), { kind: 'existing', index: 0 });
+  assert.deepEqual(pickRTarget(['R', 'R Interactive'], 1), { kind: 'existing', index: 1 });
 });
 
 test("a shell is active and both kinds of R are open: vscode-R's, where Run it sends blocks", () => {
-  assert.deepEqual(pickRTarget(['R (AURA)', 'R Interactive', 'cmd'], 2), { kind: 'existing', index: 1 });
+  assert.deepEqual(pickRTarget(['R', 'R Interactive', 'cmd'], 2), { kind: 'existing', index: 1 });
   assert.deepEqual(pickRTarget(['R', 'R Interactive', 'pwsh'], 2), { kind: 'existing', index: 1 });
+});
+
+test('a terminal left from 0.7.6 is not one to run in, and a restart closes it', () => {
+  // vscode-R sends nothing to R (AURA), so counting it as R would leave Run Cell with nowhere to go
+  assert.deepEqual(pickRTarget(['R (AURA)'], 0), { kind: 'open' });
+  assert.deepEqual(pickRTarget(['R (AURA)', 'R'], 0), { kind: 'existing', index: 1 });
+  assert.equal(shouldStartRForQuarto({ ...startState, rOpen: isRTerminalName('R (AURA)') }), true);
+  assert.ok(closesOnRestart('R (AURA)') && closesOnRestart('R') && closesOnRestart('R Interactive') && !closesOnRestart('pwsh'));
 });
 
 test('a terminal merely containing R in its name is not R', () => {
@@ -44,7 +52,7 @@ function deps(over: Partial<ActivateDeps<T>> & { terms: T[]; activeT?: T }): Act
     name: (t: T) => t.name,
     isStarting: () => false,
     start: async () => {
-      const t = { name: 'R (AURA)', live: true };
+      const t = { name: 'R', live: true };
       over.terms.push(t);
       log.push('start');
       return t;
@@ -79,8 +87,8 @@ test('InFlight: a second call while the first is starting shares it and starts n
   assert.equal(gate.running, false);
 });
 
-test('activateR: R (AURA) still starting from another key press: wait for that start before showing it', async () => {
-  const aura = { name: 'R (AURA)', live: true };
+test('activateR: R still starting from another key press: wait for that start before showing it', async () => {
+  const aura = { name: 'R', live: true };
   const d = deps({ terms: [aura], isStarting: (t) => t === aura });
   d.start = async () => {
     d.log.push('joined');
@@ -88,7 +96,7 @@ test('activateR: R (AURA) still starting from another key press: wait for that s
   };
   const t = await activateR(d);
   assert.equal(t, aura);
-  assert.deepEqual(d.log, ['joined', 'show R (AURA)']);
+  assert.deepEqual(d.log, ['joined', 'show R']);
 });
 
 test('activateR: R is not the active terminal after the wait: throw, so nothing is run', async () => {
@@ -99,7 +107,7 @@ test('activateR: R is not the active terminal after the wait: throw, so nothing 
 
 test('activateR: the student switched to a shell during the wait: throw even if the wait said yes', async () => {
   const shell = { name: 'powershell', live: true };
-  const aura = { name: 'R (AURA)', live: true };
+  const aura = { name: 'R', live: true };
   let active: T = shell;
   const d = deps({
     terms: [aura, shell],
@@ -116,7 +124,7 @@ test('activateR: the student switched to a shell during the wait: throw even if 
 });
 
 test('activateR: R exited during the wait: throw', async () => {
-  const aura = { name: 'R (AURA)', live: true };
+  const aura = { name: 'R', live: true };
   const d = deps({
     terms: [aura],
     activeT: aura,
@@ -134,12 +142,12 @@ test('activateR: no R terminal and R not found: undefined, nothing shown', async
   assert.deepEqual(d.log, []);
 });
 
-test('activateR: a shell is active and no R is open: start R (AURA), show it, return it', async () => {
+test('activateR: a shell is active and no R is open: start R, show it, return it', async () => {
   const shell = { name: 'powershell', live: true };
   const d = deps({ terms: [shell], activeT: shell });
   const t = await activateR(d);
-  assert.equal(t?.name, 'R (AURA)');
-  assert.deepEqual(d.log, ['start', 'show R (AURA)']);
+  assert.equal(t?.name, 'R');
+  assert.deepEqual(d.log, ['start', 'show R']);
 });
 
 test('sameEditor: the same document, version, and selections only', () => {
@@ -212,7 +220,7 @@ test('a second Run it that joins a start whose R then closes is refused too, not
   const gate = new InFlight<string>();
   const t = fakeTerminal();
   const d = manualDelay();
-  const start = () => waitForR(t, 4000, d.delay).then(() => 'R (AURA)');
+  const start = () => waitForR(t, 4000, d.delay).then(() => 'R');
   const first = gate.run(start);
   const second = gate.run(start);
   await new Promise((r) => setImmediate(r));
@@ -327,7 +335,7 @@ test('isQuartoPath: .qmd only, any case', () => {
 
 const startState = { enabled: true, positron: false, trusted: true, rOpen: false, rFound: true };
 
-test('shouldStartRForQuarto: a trusted folder with R found and no R open: start R (AURA)', () => {
+test('shouldStartRForQuarto: a trusted folder with R found and no R open: start R', () => {
   assert.equal(shouldStartRForQuarto(startState), true);
 });
 
@@ -349,7 +357,7 @@ test("runKey in Quarto's visual editor (no selections): an edit while R starts s
     requireTrust: async () => true,
     activate: async () => {
       now = { ...at, version: 5 };
-      return 'R (AURA)';
+      return 'R';
     },
     execute: async () => void ran.push('quarto.runCurrentCell'),
     warn: (m) => void warned.push(m),
@@ -358,7 +366,7 @@ test("runKey in Quarto's visual editor (no selections): an edit while R starts s
   assert.deepEqual(ran, []);
   assert.equal(warned.length, 1);
   now = at;
-  deps.activate = async () => 'R (AURA)';
+  deps.activate = async () => 'R';
   assert.equal(await runKey(deps), 'ran');
   assert.deepEqual(ran, ['quarto.runCurrentCell']);
 });

@@ -9,7 +9,7 @@
 import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
-import { InFlight, RClosedError, waitForR } from './rTarget';
+import { InFlight, RClosedError, R_TERMINAL_NAME, waitForR } from './rTarget';
 
 export interface RunAdapter {
   readonly id: 'positron' | 'vscode-r' | 'terminal';
@@ -72,6 +72,11 @@ export class TerminalAdapter implements RunAdapter {
     return this.terminal !== undefined && this.terminal.exitStatus === undefined;
   }
 
+  /** True for this extension's own terminal, whatever its name: vscode-R's can be named R as well. */
+  owns(t: vscode.Terminal): boolean {
+    return t === this.terminal;
+  }
+
   /** The terminal, created on first use. */
   open(): vscode.Terminal {
     if (this.terminal && this.terminal.exitStatus === undefined) return this.terminal;
@@ -91,7 +96,7 @@ export class TerminalAdapter implements RunAdapter {
       env.INPUTRC = inputrc;
     }
     this.terminal = vscode.window.createTerminal({
-      name: 'R (AURA)',
+      name: R_TERMINAL_NAME,
       shellPath: rterm,
       shellArgs: ['--no-save', '--no-restore'],
       env,

@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.7.7 (Run Cell always reaches R)
 
+- **The Run Cell button runs in R when another terminal is selected.** With a PowerShell, zsh, or bash terminal selected, the button on a Quarto code cell typed the R code into that shell. The Companion's terminal is now named **R**, the name the R extension sends code to, and the Companion no longer turns on the R extension's **Always Use Active Terminal** setting. If you turned that setting on yourself, it stays on.
+- **The terminal was named R (AURA) through 0.7.6.** Guides and videos made before this release show the old name. It is the same terminal. If VS Code brings back an old R (AURA) terminal when it restarts after the update, close it: a new one named R opens beside it.
+- **Cite this repository** on GitHub gives the current version.
 - **Listing image.** The SIUE AURA LAB wordmark from SIUE University Marketing and Communications, white on SIUE Red, replaces the plain gold tile.
 
 ## 0.7.6 (Check my test choice: dummy variables, and the course rule beside the method)

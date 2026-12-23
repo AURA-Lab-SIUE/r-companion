@@ -22,7 +22,7 @@ import { ActionItem, CheckResult, initSetup, installMissingCommand, installExten
 import { VSCODE_R_ID, VSCODE_R_MIN, versionBelow } from './checklist';
 import { explain, explainPrefill, Explanation, explanationMarkdown, FixIt, FIX_IT_LABEL } from './errors';
 import { pickAdapter, TerminalAdapter } from './adapters';
-import { activateR, EditorSnapshot, isQuartoPath, isRTerminalName, QUARTO_RUN_COMMANDS, QUARTO_VISUAL_EDITOR, RNotActiveError, RNotFoundError, runCommandOf, runKey, shouldStartRForQuarto } from './rTarget';
+import { activateR, closesOnRestart, EditorSnapshot, isQuartoPath, isRTerminalName, QUARTO_RUN_COMMANDS, QUARTO_VISUAL_EDITOR, RNotActiveError, RNotFoundError, runCommandOf, runKey, shouldStartRForQuarto } from './rTarget';
 import { mergeRecommendations } from './courseFiles';
 import { TrustGate } from './trustGate';
 import { registerMenus, menuItems, stepsScript, appendToSteps } from './menus';
@@ -98,7 +98,7 @@ export function activate(context: vscode.ExtensionContext) {
       void trustGate.granted();
       startRForQuarto();
     }),
-    // A Quarto document opening starts R (AURA), so the cell's Run button finds R (0.6.1)
+    // A Quarto document opening starts R, so the cell's Run button finds R (0.6.1)
     vscode.window.tabGroups.onDidChangeTabs((e) => {
       if (e.opened.some((t) => isQuartoPath(tabPath(t)))) startRForQuarto();
     }),
@@ -730,13 +730,13 @@ async function openRTerminal() {
  * companion's terminal.
  */
 /**
- * Restart R and run my steps (0.7.5, A4): closes every live R terminal (R (AURA) and vscode-R's)
- * and waits for each to close, so the next runInSession opens a fresh R (AURA) with nothing typed
+ * Restart R and run my steps (0.7.5, A4): closes every live R terminal (the Companion's and vscode-R's)
+ * and waits for each to close, so the next runInSession opens a fresh R with nothing typed
  * by hand in it. Positron's console is not a terminal, so there the student restarts it.
  */
 async function restartR(): Promise<'restarted' | 'positron'> {
   if (pickAdapter(setting('runWith', 'auto'), terminalAdapter).id === 'positron') return 'positron';
-  const live = vscode.window.terminals.filter((t) => t.exitStatus === undefined && isRTerminalName(t.name));
+  const live = vscode.window.terminals.filter((t) => t.exitStatus === undefined && closesOnRestart(t.name));
   await Promise.all(
     live.map(
       (t) =>
@@ -762,13 +762,13 @@ async function runInSession(code: string): Promise<void> {
     const adapter = pickAdapter(setting('runWith', 'auto'), terminalAdapter);
     if (adapter.id === 'positron') return await adapter.runCode(code);
     if (adapter.id === 'vscode-r' && vscodeRTerminalOpen()) {
-      // r.runCommand sends to the active terminal (r.alwaysUseActiveTerminal), which can be a shell
+      // r.runCommand can still send to a shell when a student has turned on r.alwaysUseActiveTerminal
       if (!(await activateRTerminal('Run it'))) throw new RNotFoundError();
       return await adapter.runCode(code);
     }
     if (adapter.id === 'vscode-r' && !terminalAdapter.isOpen()) {
       if (!findR()[0]?.rterm) throw new RNotFoundError();
-      output.appendLine('No R terminal was open: opened the R (AURA) terminal and waited for R before running the block.');
+      output.appendLine('No R terminal was open: opened an R terminal and waited for R before running the block.');
     }
     return await terminalAdapter.runCode(code);
   } catch (e) {
@@ -781,10 +781,9 @@ async function runInSession(code: string): Promise<void> {
 
 /**
  * Ctrl+Enter and vscode-R's other run keys in R files (keybindings in package.json). With
- * r.alwaysUseActiveTerminal on, vscode-R 3.2.2 sends to the active terminal of any kind: on testbench
- * (2026-10-31) a line went into an active PowerShell terminal, and with no terminal open vscode-R
- * asked where to run instead of using R (AURA). So first make an R terminal the active one (R (AURA),
- * opened and waited for if there is none), then run vscode-R's own command, which keeps its
+ * no R terminal open, vscode-R 3.2.2 asked where to run (testbench, 2026-10-31), and with
+ * r.alwaysUseActiveTerminal turned on it sends to a shell. So first make an R terminal the active one
+ * (the Companion's, opened and waited for if there is none), then run vscode-R's own command, which keeps its
  * selection and expression handling. vscode-R reads the editor only when its command runs, so the
  * editor is read at the key press and nothing runs if it changed while R was starting.
  */
@@ -838,7 +837,7 @@ function tabPath(tab: vscode.Tab): string {
 }
 
 /**
- * Starts R (AURA) when a Quarto document is open and no R terminal is. The ▷ Run Cell button in
+ * Starts R when a Quarto document is open and no R terminal is. The ▷ Run Cell button in
  * Quarto's visual editor calls quarto.runCurrentCell itself, past every key binding, and vscode-R then
  * sends to the active terminal or, with none open, asks where to run (testbench probe, 2026-11-03).
  * Never asks for trust and never shows an error: a document opening is not a request to run R.
@@ -854,12 +853,12 @@ function startRForQuarto(): void {
     rFound: findR()[0]?.rterm !== undefined,
   });
   if (!go) return;
-  output.appendLine('A Quarto document is open, so the R (AURA) terminal was started for its Run Cell buttons and run keys.');
-  terminalAdapter.ready().catch((e) => output.appendLine(`R (AURA) did not start: ${e?.message ?? e}`));
+  output.appendLine('A Quarto document is open, so an R terminal was started for its Run Cell buttons and run keys.');
+  terminalAdapter.ready().catch((e) => output.appendLine(`R did not start: ${e?.message ?? e}`));
 }
 
 /**
- * Makes an R terminal the active one, never a shell; opens R (AURA) when none is open, and waits for
+ * Makes an R terminal the active one, never a shell; opens the Companion's when none is open, and waits for
  * a start already in flight. Undefined when R is not found; throws RNotActiveError unless R is the
  * live, active terminal once it is ready.
  */
@@ -875,7 +874,7 @@ function activateRTerminal(why: string): Promise<vscode.Terminal | undefined> {
           vscode.window.showErrorMessage('R was not found. Run AURA: Check my setup to see why.');
           return undefined;
         }
-        output.appendLine(`${why}: no R terminal was open, so the R (AURA) terminal was opened first.`);
+        output.appendLine(`${why}: no R terminal was open, so one was opened first.`);
       }
       return terminalAdapter.ready();
     },
@@ -955,9 +954,9 @@ function ensureCourseDataFolders(): void {
   }
 }
 
-/** A live terminal vscode-R made ("R Interactive") or one its commands send to ("R"). */
+/** A live terminal vscode-R made or sends to ("R Interactive", "R"), other than the Companion's own. */
 function vscodeRTerminalOpen(): boolean {
-  return vscode.window.terminals.some((t) => t.exitStatus === undefined && (t.name === 'R Interactive' || t.name === 'R'));
+  return vscode.window.terminals.some((t) => t.exitStatus === undefined && !terminalAdapter.owns(t) && (t.name === 'R Interactive' || t.name === 'R'));
 }
 
 async function runCourseSetupCheck() {

@@ -9,8 +9,8 @@ authors:
     email: aleith@siue.edu
     orcid: "https://orcid.org/0000-0003-1310-6763"
     affiliation: "AURA Lab, Southern Illinois University Edwardsville"
-version: 0.5.3
-date-released: 2026-10-23
+version: 0.7.7
+date-released: 2026-12-23
 license: MIT
 repository-code: "https://github.com/AURA-Lab-SIUE/r-companion"
 url: "https://aura-lab.siue.edu/"

@@ -1,33 +1,42 @@
 // Which terminal an R run key (Ctrl+Enter and the rest of vscode-R's run keys) should use.
 //
-// The Companion turns on vscode-R's r.alwaysUseActiveTerminal so Ctrl+Enter reaches R (AURA), the
-// terminal Run it opens. vscode-R 3.2.2 then sends to the active terminal of ANY kind (on testbench
-// 2026-10-31 a line went into an active PowerShell terminal), and with no terminal open it asked
-// where to run. So before running vscode-R's command, the Companion makes an R terminal the active
-// one: never a shell, and R (AURA) when there is none.
+// vscode-R sends code to a terminal named "R" or "R Interactive": the active one, else the last one
+// opened, and never a shell (3.2.2 and 3.6.0, findTerminal). The Companion's own terminal is named R
+// for that reason, so Quarto's Run Cell button, which no key binding can catch, finds it too. Until
+// 0.7.6 it was named R (AURA), which vscode-R does not look for, and the Companion turned on
+// r.alwaysUseActiveTerminal instead: code then went to the active terminal of ANY kind, a shell
+// included. The run keys still make an R terminal the active one first, and start R when there is none.
 
-/** Terminal names that run R: vscode-R's own ("R Interactive"), the one its commands send to ("R"), and the Companion's. */
-const VSCODE_R_NAMES = ['R Interactive', 'R'];
-const AURA_NAME = 'R (AURA)';
+/** The Companion's own R terminal. It has to be a name vscode-R sends code to. */
+export const R_TERMINAL_NAME = 'R';
+/** Terminal names vscode-R sends code to. */
+export const VSCODE_R_NAMES = ['R Interactive', R_TERMINAL_NAME];
+/**
+ * The Companion's terminal through 0.7.6. VS Code can bring one back when a window reloads after the
+ * update. vscode-R sends nothing to it, so it is not an R terminal to run in; a restart closes it.
+ */
+const OLD_NAME = /^R \(AURA\)$/;
 
 export type RTarget = { kind: 'existing'; index: number } | { kind: 'open' };
 
 export function isRTerminalName(name: string): boolean {
-  return VSCODE_R_NAMES.includes(name) || name === AURA_NAME;
+  return VSCODE_R_NAMES.includes(name);
+}
+
+/** The terminals a restart of R closes: every one code can go to, and one left from before 0.7.7. */
+export function closesOnRestart(name: string): boolean {
+  return isRTerminalName(name) || OLD_NAME.test(name);
 }
 
 /**
  * @param names the names of the live terminals, in the window's order
  * @param active the index of the active terminal in `names`, or -1
- * @returns the R terminal to make active, or `open` to start R (AURA)
+ * @returns the R terminal to make active, or `open` to start the Companion's
  */
 export function pickRTarget(names: string[], active: number): RTarget {
   if (active >= 0 && active < names.length && isRTerminalName(names[active])) return { kind: 'existing', index: active };
-  // The same preference as Run it: vscode-R's terminal first (Run it sends blocks there when one is
-  // open), then the Companion's. The last one opened wins, as in vscode-R.
-  for (const pick of [(n: string) => VSCODE_R_NAMES.includes(n), (n: string) => n === AURA_NAME]) {
-    for (let i = names.length - 1; i >= 0; i--) if (pick(names[i])) return { kind: 'existing', index: i };
-  }
+  // The same choice vscode-R makes: the last one opened of the names it knows
+  for (let i = names.length - 1; i >= 0; i--) if (isRTerminalName(names[i])) return { kind: 'existing', index: i };
   return { kind: 'open' };
 }
 
@@ -46,8 +55,8 @@ export const R_RUN_COMMANDS = [
 // ---- Quarto documents (0.6.1, owner decision q-20261103-0003) ----
 //
 // Quarto's run commands send R code to vscode-R's r.runSelection with the code as its argument
-// (quarto apps/vscode/src/host/executors.ts), which, with r.alwaysUseActiveTerminal on, goes to the
-// active terminal, and asked where to run when none was open (testbench probe, 2026-11-03). The
+// (quarto apps/vscode/src/host/executors.ts), which asked where to run when no R terminal was open
+// (testbench probe, 2026-11-03). The
 // Companion takes the same R-terminal step before Quarto's commands that it takes before vscode-R's.
 
 /** The custom editor id of Quarto's visual editor, as its keybindings' `activeCustomEditorId` names it. */
@@ -84,16 +93,16 @@ export interface QuartoStartState {
   positron: boolean;
   /** Starting R runs the folder's .Rprofile, so never in Restricted Mode, and never by asking on open. */
   trusted: boolean;
-  /** A live terminal R (AURA), R, or R Interactive is open. */
+  /** A live R terminal is open: R or R Interactive. */
   rOpen: boolean;
   /** R was found on this machine. */
   rFound: boolean;
 }
 
 /**
- * Whether opening a Quarto document should start R (AURA). The cell's Run button calls Quarto's
+ * Whether opening a Quarto document should start R. The cell's Run button calls Quarto's
  * command directly, so no key binding can put the R-terminal step in front of it: R has to be
- * running and active already.
+ * running already.
  */
 export function shouldStartRForQuarto(s: QuartoStartState): boolean {
   return s.enabled && !s.positron && s.trusted && !s.rOpen && s.rFound;
@@ -149,7 +158,7 @@ export interface ActivateDeps<T> {
   name(t: T): string;
   /** True for the Companion's own terminal while R is still starting in it. */
   isStarting(t: T): boolean;
-  /** Opens R (AURA), or joins the start already in flight, and resolves once R is ready; undefined when R is not found. */
+  /** Opens the Companion's R terminal, or joins the start already in flight, and resolves once R is ready; undefined when R is not found. */
   start(): Promise<T | undefined>;
   show(t: T): void;
   /** Resolves true once `t` is the active terminal, false after `ms`. */
@@ -158,7 +167,7 @@ export interface ActivateDeps<T> {
 }
 
 /**
- * Makes an R terminal the active one, never a shell, starting R (AURA) when none is open. Throws
+ * Makes an R terminal the active one, never a shell, starting R when none is open. Throws
  * RNotActiveError unless that terminal is live and active once it is ready, so the caller sends
  * nothing; undefined when R is not found.
  */

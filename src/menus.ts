@@ -385,7 +385,7 @@ async function runSteps(context: vscode.ExtensionContext, deps: MenuDeps, restar
       }
       // The fresh R has none of the tables the menu blocks made in this window
       ranTables.clear();
-      deps.output.appendLine('Restarted R: closed every R terminal, so the steps run in a fresh R (AURA).');
+      deps.output.appendLine('Restarted R: closed every R terminal, so the steps run in a fresh R.');
     }
     deps.output.appendLine(`Run my steps from the top: ${code}`);
     try {

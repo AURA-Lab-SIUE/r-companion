@@ -53,7 +53,7 @@ export function namedLabels(root = ROOT): Set<string> {
   return out;
 }
 
-/** The other words the Companion puts on screen: QuickPick items, box titles, buttons, the R (AURA) terminal. */
+/** The other words the Companion puts on screen: QuickPick items, box titles, buttons, the R terminal. */
 export function shownLabels(root = ROOT): Set<string> {
   const out = new Set<string>();
   for (const f of sourceFiles(root)) for (const s of literals(fs.readFileSync(f, 'utf8')).whole) out.add(s);
